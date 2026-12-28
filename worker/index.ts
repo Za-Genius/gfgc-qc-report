@@ -7,11 +7,7 @@ export interface Env {
 }
 
 
-// export default {
-// 	async fetch(request: Request, env: Env) {
-// 		const db = drizzle(env.gfgc_qc_report);
-// 	},
-// };
+
 type AppDb = DrizzleD1Database<typeof relations>
 
 const app = new Hono<{ Bindings: Env; Variables: { DB: AppDb } }>();

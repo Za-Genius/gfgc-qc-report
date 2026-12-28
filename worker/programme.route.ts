@@ -12,17 +12,17 @@ export class ProgrammeService {
 		return ProgrammeService.instance
 	}
 
-	createProgramme(input:CreateProgInput){
+	createProgramme(input: CreateProgInput) {
 
 	}
 }
 
 const programme = new Hono()
 
-programme.get("/",(c)=>{
+programme.get("/", (c) => {
 
 })
-programme.post("/",(c)=>{
+programme.post("/", (c) => {
 
 })
 export default programme

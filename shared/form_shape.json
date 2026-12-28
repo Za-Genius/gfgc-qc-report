@@ -1,0 +1,1678 @@
+{
+  "general": [
+    {
+      "sub_unit": "general",
+      "section": "header",
+      "name": "theme",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "programme_information",
+      "name": "programme",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "programme_information",
+      "name": "date",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "programme_information",
+      "name": "service time",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "programme_information",
+      "name": "qa/qc call time",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "programme_information",
+      "name": "venue",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "attendance",
+      "name": "male",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "attendance",
+      "name": "female",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "attendance",
+      "name": "children",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "attendance",
+      "name": "total",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "sign_off",
+      "name": "lead inspector",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "sign_off",
+      "name": "assistant inspector",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "general",
+      "section": "sign_off",
+      "name": "date submitted",
+      "input_type": "input",
+      "value": ""
+    }
+  ],
+  "facility_inspection_and_sanitation": [
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "church cleaned",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "auditorium arranged",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "toilets cleaned",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "running water",
+      "standard": "Available",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "air conditioners",
+      "standard": "Working",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "generator tested",
+      "standard": "Functional",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "emergency lighting",
+      "standard": "Functional",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "directional signage",
+      "standard": "Installed",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "waste bins emptied",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "pre_service",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "post_service",
+      "name": "church cleaned",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "post_service",
+      "name": "lost & found items secured",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "post_service",
+      "name": "waste cleared",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "post_service",
+      "name": "equipment returned/stored",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "post_service",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "sanitation",
+      "name": "hall cleaned before service",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "sanitation",
+      "name": "restrooms monitored",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "sanitation",
+      "name": "compound maintained",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "sanitation",
+      "name": "waste bins emptied",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "facility_inspection_and_sanitation",
+      "section": "sanitation",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "media": [
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "livestream active before service",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "testimony graphics displayed",
+      "standard": "Complete",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "camera operators positioned",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "photography coverage",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "testimony recording",
+      "standard": "Complete",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "audio synchronized",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "recording active",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "backup recording available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "media_department",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "media",
+      "section": "online_service",
+      "name": "livestream started on time",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "online_service",
+      "name": "live viewer count recorded",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "online_service",
+      "name": "service pictures uploaded (instagram)",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "online_service",
+      "name": "qa/qc engagement in live comments",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "online_service",
+      "name": "stream sound & visual quality",
+      "standard": "Good",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "media",
+      "section": "online_service",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "technical": [
+    {
+      "sub_unit": "technical",
+      "section": "inspection",
+      "name": "sound tested",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "technical",
+      "section": "inspection",
+      "name": "music playback ready",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "technical",
+      "section": "inspection",
+      "name": "backup microphones available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "technical",
+      "section": "inspection",
+      "name": "generator fuel checked",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "technical",
+      "section": "inspection",
+      "name": "stage monitors functioning",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "technical",
+      "section": "inspection",
+      "name": "no sound interruptions",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "technical",
+      "section": "inspection",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "choir": [
+    {
+      "sub_unit": "choir",
+      "section": "inspection",
+      "name": "choir present before call time",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "choir",
+      "section": "inspection",
+      "name": "testimony songs prepared",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "choir",
+      "section": "inspection",
+      "name": "uniform complete",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "choir",
+      "section": "inspection",
+      "name": "worship rehearsal completed",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "choir",
+      "section": "inspection",
+      "name": "stage discipline maintained",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "choir",
+      "section": "inspection",
+      "name": "worship atmosphere sustained",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "choir",
+      "section": "inspection",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "protocol": [
+    {
+      "sub_unit": "protocol",
+      "section": "inspection",
+      "name": "thanksgiving procession coordinated",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "protocol",
+      "section": "inspection",
+      "name": "guest seating arranged",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "protocol",
+      "section": "inspection",
+      "name": "pastor's materials available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "protocol",
+      "section": "inspection",
+      "name": "stage movement coordinated",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "protocol",
+      "section": "inspection",
+      "name": "vip assistance provided",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "protocol",
+      "section": "inspection",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "ushers": [
+    {
+      "sub_unit": "ushers",
+      "section": "inspection",
+      "name": "uniform neat and complete",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "ushers",
+      "section": "inspection",
+      "name": "overflow seating ready",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "ushers",
+      "section": "inspection",
+      "name": "visitors welcomed",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "ushers",
+      "section": "inspection",
+      "name": "testimony movement coordinated",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "ushers",
+      "section": "inspection",
+      "name": "offering coordinated",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "ushers",
+      "section": "inspection",
+      "name": "exit routes clear",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "ushers",
+      "section": "inspection",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "security": [
+    {
+      "sub_unit": "security",
+      "section": "inspection",
+      "name": "traffic control",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "security",
+      "section": "inspection",
+      "name": "parking organisation",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "security",
+      "section": "inspection",
+      "name": "security personnel stationed",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "security",
+      "section": "inspection",
+      "name": "emergency exits monitored",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "security",
+      "section": "inspection",
+      "name": "crowd control maintained",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "security",
+      "section": "inspection",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "welfare": [
+    {
+      "sub_unit": "welfare",
+      "section": "inspection",
+      "name": "guest refreshments ready",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "welfare",
+      "section": "inspection",
+      "name": "first timers attended to",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "welfare",
+      "section": "inspection",
+      "name": "drinking water available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "welfare",
+      "section": "inspection",
+      "name": "medical support available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "welfare",
+      "section": "inspection",
+      "name": "hospitality team responsive",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "welfare",
+      "section": "inspection",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "children_ministry": [
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "theme / focus",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "scripture / memory verse",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "total attendance",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "newcomers",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "summary",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "teachers available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "attendance recorded",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "children's safety ensured",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "classroom organised",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "parent coordination",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "preteen_teen_church",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "theme / focus",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "scripture / memory verse",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "total attendance",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "newcomers",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "summary",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "teachers available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "attendance recorded",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "children's safety ensured",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "classroom organised",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "parent coordination",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "childrens_church",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "theme / focus",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "scripture / memory verse",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "total attendance",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "newcomers",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "summary",
+      "input_type": "textarea",
+      "value": ""
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "teachers available",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "attendance recorded",
+      "standard": "Yes",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "children's safety ensured",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "classroom organised",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "parent coordination",
+      "standard": "Excellent",
+      "input_type": "checkbox",
+      "value": {
+        "checked": null,
+        "grade": "",
+        "remarks": "",
+        "recommendations": "",
+        "commendations": "",
+        "strength": "",
+        "A_O_I": ""
+      }
+    },
+    {
+      "sub_unit": "children_ministry",
+      "section": "baby_toddler_class",
+      "name": "other observations",
+      "input_type": "textarea",
+      "value": ""
+    }
+  ],
+  "time_compliance": [
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "opening prayer",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "worship",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "pop/vision",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "announcement",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "prayers",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "ctw",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "pow/declaration",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "testimony",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "sermon",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "offering",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "praise on it",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "thanksgiving",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "segments",
+      "name": "first timers welcome / benediction",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "closing",
+      "name": "scheduled closing time",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "closing",
+      "name": "actual closing time",
+      "input_type": "input",
+      "value": ""
+    },
+    {
+      "sub_unit": "time_compliance",
+      "section": "closing",
+      "name": "total time overrun",
+      "input_type": "input",
+      "value": ""
+    }
+  ]
+}
