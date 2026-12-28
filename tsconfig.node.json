@@ -17,7 +17,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+		"allowImportingTsExtensions":true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts","worker","cloudflare.config.ts",".cloudflare/types"]
 }

@@ -30,3 +30,6 @@ dist-ssr
 .env*
 !.env.example
 .cloudflare/
+
+
+QC Report App Screens-png/

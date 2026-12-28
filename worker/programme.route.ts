@@ -1,5 +1,5 @@
 import { Hono, HonoRequest } from "hono";
-import { CreateProgInput } from "./programme.type";
+import type { CreateProgInput } from "./programme.type.ts";
 
 
 export class ProgrammeService {

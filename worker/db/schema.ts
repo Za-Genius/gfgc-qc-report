@@ -1,6 +1,7 @@
-import { defineRelations, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import { int, text, check, uniqueIndex, index, sqliteTable, unique } from "drizzle-orm/sqlite-core";
-import { ReportItem, SUB_UNITS } from "../../shared/types";
+import { SUB_UNITS } from "../../shared/types.ts";
+import type { ReportItem } from "../../shared/types.ts";
 
 export const users = sqliteTable("users", {
 	id: int().primaryKey({ autoIncrement: true }),
