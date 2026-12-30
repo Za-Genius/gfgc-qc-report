@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "seed:users": "tsx scripts/seed-users.ts",
     "preview": "vite preview",
     "deploy": "cf deploy"
   },

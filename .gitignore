@@ -23,6 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
+# user seed (real credentials + password hashes)
+scripts/users.local.json
+seed-users.sql
+
 # wrangler files
 .wrangler
 .dev.vars*

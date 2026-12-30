@@ -7,7 +7,6 @@ export const SUB_UNITS = [
 export type SubUnit = (typeof SUB_UNITS)[number];
 
 type BaseItem = {
-	sub_unit: SubUnit;
 	section: string;
 	name: string;
 };
@@ -17,7 +16,7 @@ export type CheckboxItem = BaseItem & {
 	standard: string;
 	value: {
 		checked: boolean | null;
-		grade: "" | "Excellent" | "good" | "bad";
+		grade: "" | "excellent" | "good" | "bad";
 		remarks: string;
 		recommendations: string;
 		commendations: string;

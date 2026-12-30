@@ -29,29 +29,34 @@ export const authSignInHandler = async (c: Context<{ Bindings: Env; Variables: {
 	if (!user) {
 		return c.json({ message: "Oops! It seems you entered something wrong" }, 400, { "Content-Type": "application/json" })
 	}
-	const hashPass = user.password
-	const is_verified = await verifyPass(body.password, hashPass)
-	if (!is_verified) {
+	// console.log({ user })
+	const hashPass = user.passwordHash
+	const isVerified = await verifyPass(body.password, hashPass)
+	if (!isVerified) {
 		return c.json({ message: "Oops! Invalid credentials" }, 400, { "Content-Type": "application/json" })
 	}
 	const userId = user.id
 
 	const token = generateSessionToken()
-	const sessionId = await hashSessionToken(token)
 	const expiresAt = Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 365
-	setCookie(c, COOKIE_NAME, token, {
-		httpOnly: true,
-		sameSite: "Lax",
-		path: "/",
-		maxAge: 1000,
-		expires: new Date(expiresAt * 1000)
-	})
+
 	try {
+		const sessionId = await hashSessionToken(token)
+		setCookie(c, COOKIE_NAME, token, {
+			httpOnly: true,
+			sameSite: "Lax",
+			path: "/",
+			maxAge: 60 * 60 * 24 * 365,
+			secure: true,
+			expires: new Date(expiresAt * 1000)
+		})
+		console.log({ token, sessionId, userId })
 		await c.env.GFGC_QC_AUTH_SESSION.put(sessionId, userId.toString())
 	} catch (error: any) {
-		throw new HTTPException(500, { message: error.message })
+		console.error(error)
+		throw new HTTPException(500, { message: "Something went wrong!" })
 	}
-	c.redirect("/")
+	return c.json({ message: "Login successful" })
 }
 
 const derive = (password: string, salt: Buffer) =>

@@ -1,0 +1,1 @@
+DROP INDEX `programme_date_uq`;

@@ -2,11 +2,12 @@ import { sql } from "drizzle-orm";
 import { int, text, check, uniqueIndex, index, sqliteTable, unique } from "drizzle-orm/sqlite-core";
 import { SUB_UNITS } from "../../shared/types.ts";
 import type { ReportItem } from "../../shared/types.ts";
+import type { Segment } from "../../shared/parseSchedule.ts"
 
 export const users = sqliteTable("users", {
 	id: int().primaryKey({ autoIncrement: true }),
 	name: text().notNull(),
-	password: text().notNull(),
+	passwordHash: text().notNull(),
 	email: text().notNull().unique(),
 	isSuper: int("is_super", { mode: "boolean" }).notNull().default(false),
 	createdAt: int('created_at', { mode: 'timestamp' })
@@ -16,19 +17,18 @@ export const users = sqliteTable("users", {
 		.notNull()
 		.default(sql`(unixepoch())`)
 		.$onUpdate(() => new Date()),
-}, (table) => [
-	uniqueIndex("email_idx").on(table.email),
-])
+})
 
 
 export const programmes = sqliteTable("programmes", {
 	id: int().primaryKey({ autoIncrement: true }),
 	title: text().notNull(),
-	date: int("date", { mode: 'timestamp' }).notNull(),
+	date: text("date").notNull(),
 	startTime: text("start_time"),
 	endTime: text("end_time"),
 	createdBy: int('created_by').references(() => users.id).notNull(),
-	programmeSchedule: text('programme_schedule'),
+	programmeSchedule: text('programme_schedule', { mode: 'json' })
+		.$type<Segment[]>(),
 
 	createdAt: int('created_at', { mode: 'timestamp' })
 		.notNull()
@@ -39,7 +39,8 @@ export const programmes = sqliteTable("programmes", {
 		.$onUpdate(() => new Date()),
 
 }, (table) => [
-	uniqueIndex("name_idx").on(table.title, table.date),
+	uniqueIndex("programmes_title_date_uq").on(table.title, table.date),
+	check("programmes_date_format", sql`date IS date(date)`)
 ])
 
 
@@ -61,17 +62,6 @@ export const reports = sqliteTable("reports", {
 }, (table) => [
 	unique('rpt_user_programme_subunit').on(table.userId, table.programmeId, table.subUnit),
 	index('rpt_programme_idx').on(table.programmeId),
-	check('sub_unit_check', sql`${table.subUnit} IN (
-		'general',
-		'facility_inspection_and_sanitation',
-		'media',
-		'technical',
-		'choir',
-		'protocol',
-		'ushers',
-		'security',
-		'welfare',
-		'children_ministry',
-		'time_compliance'
-		)`)
+	check('sub_unit_check', sql`${table.subUnit} IN (${sql.raw(
+		SUB_UNITS.map((s) => `'${s}'`).join(', '))})`)
 ])
