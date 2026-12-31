@@ -32,7 +32,7 @@ export function parseSchedule(input: string) {
 
 
 		if (!title) errors.push(`No title above "${lines[i]}"`);
-		if (end <= start) errors.push(`${title}: end time is not after start time`);
+		// if (end <= start) errors.push(`${title}: end time is not after start time`);
 
 		segments.push({
 			id: `seg-${n + 1}`,

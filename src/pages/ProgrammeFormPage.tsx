@@ -9,54 +9,55 @@ import type { ProgrammeFormValues } from '../lib/types'
 
 /** /programmes/new — create a programme. */
 export function ProgrammeFormPage() {
-  const router = useRouter()
-  const createProgramme = useCreateProgramme()
+	const router = useRouter()
+	const createProgramme = useCreateProgramme()
 
-  async function handleSubmit(values: ProgrammeFormValues) {
-    // The schedule arrives as free text ("8:00 Opening prayer" lines) and
-    // is read by the same parser the form's schema validates with, so by
-    // here it parses; the API stores the segments it produced.
-    const { segments } = parseProgrammeSchedule(values.schedule)
-    createProgramme.reset()
+	async function handleSubmit(values: ProgrammeFormValues) {
 
-    try {
-      await createProgramme.mutateAsync({
-        title: values.title.trim(),
-        date: values.date,
-        startTime: values.startTime,
-        endTime: values.endTime,
-        programmeSchedule: segments,
-      })
-      void router.navigate({ to: '/programmes' })
-    } catch {
-      // Rendered below from `createProgramme.error`.
-    }
-  }
+		// The schedule arrives as free text ("8:00 Opening prayer" lines) and
+		// is read by the same parser the form's schema validates with, so by
+		// here it parses; the API stores the segments it produced.
+		const { segments } = parseProgrammeSchedule(values.schedule)
+		createProgramme.reset()
 
-  return (
-    <PageContainer size="form">
-      <Link
-        to="/programmes"
-        className="font-medium text-brand-700 underline hover:text-brand-800"
-      >
-        Back to programmes
-      </Link>
+		try {
+			await createProgramme.mutateAsync({
+				title: values.title.trim(),
+				date: values.date,
+				startTime: values.startTime,
+				endTime: values.endTime,
+				programmeSchedule: segments,
+			})
+			void router.navigate({ to: '/programmes' })
+		} catch {
+			// Rendered below from `createProgramme.error`.
+		}
+	}
 
-      <h1 className="mt-6 text-4xl font-bold text-ink">Create programme</h1>
+	return (
+		<PageContainer size="form">
+			<Link
+				to="/programmes"
+				className="font-medium text-brand-700 underline hover:text-brand-800"
+			>
+				Back to programmes
+			</Link>
 
-      {createProgramme.isError && (
-        <div className="mt-6">
-          <Alert>{errorMessage(createProgramme.error)}</Alert>
-        </div>
-      )}
+			<h1 className="mt-6 text-4xl font-bold text-ink">Create programme</h1>
 
-      <div className="mt-8">
-        <ProgrammeForm
-          submitLabel={createProgramme.isPending ? 'Creating…' : 'Create programme'}
-          disabled={createProgramme.isPending}
-          onSubmit={handleSubmit}
-        />
-      </div>
-    </PageContainer>
-  )
+			{createProgramme.isError && (
+				<div className="mt-6">
+					<Alert>{errorMessage(createProgramme.error)}</Alert>
+				</div>
+			)}
+
+			<div className="mt-8">
+				<ProgrammeForm
+					submitLabel={createProgramme.isPending ? 'Creating…' : 'Create programme'}
+					disabled={createProgramme.isPending}
+					onSubmit={handleSubmit}
+				/>
+			</div>
+		</PageContainer>
+	)
 }
