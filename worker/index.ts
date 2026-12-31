@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import programme from "./programme.route.ts";
 import { drizzle, DrizzleD1Database } from "drizzle-orm/d1";
 import { relations } from './db/relation.ts'
-import { authMiddleware, authSignInHandler } from "./auth.ts";
+import { authMeHandler, authMiddleware, authSignInHandler } from "./auth.ts";
 import { zValidator } from "@hono/zod-validator";
 import { signInSchema } from "./auth.type.ts";
 import { HTTPException } from "hono/http-exception";
@@ -37,6 +37,7 @@ app.post("/api/auth", zValidator('json', signInSchema), authSignInHandler)
 
 
 app.use("*", authMiddleware)
+app.get("/api/auth/me", authMeHandler)
 app.route("/api/programme", programme)
 app.route("/api/report", reportRoute)
 export default app;

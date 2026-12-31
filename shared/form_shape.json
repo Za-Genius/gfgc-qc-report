@@ -18,7 +18,7 @@
       "sub_unit": "general",
       "section": "programme_information",
       "name": "date",
-      "input_type": "input",
+      "input_type": "date",
       "value": ""
     },
     {
@@ -88,7 +88,7 @@
       "sub_unit": "general",
       "section": "sign_off",
       "name": "date submitted",
-      "input_type": "input",
+      "input_type": "date",
       "value": ""
     }
   ],
@@ -1564,107 +1564,17 @@
   "time_compliance": [
     {
       "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "opening prayer",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "worship",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "pop/vision",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "announcement",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "prayers",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "ctw",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "pow/declaration",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "testimony",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "sermon",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "offering",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "praise on it",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "thanksgiving",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
-      "section": "segments",
-      "name": "first timers welcome / benediction",
-      "input_type": "input",
-      "value": ""
-    },
-    {
-      "sub_unit": "time_compliance",
       "section": "closing",
       "name": "scheduled closing time",
-      "input_type": "input",
+      "input_type": "time",
+      "disabled": true,
       "value": ""
     },
     {
       "sub_unit": "time_compliance",
       "section": "closing",
       "name": "actual closing time",
-      "input_type": "input",
+      "input_type": "time",
       "value": ""
     },
     {
@@ -1672,6 +1582,7 @@
       "section": "closing",
       "name": "total time overrun",
       "input_type": "input",
+      "disabled": true,
       "value": ""
     }
   ]

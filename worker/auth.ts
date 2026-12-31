@@ -59,6 +59,22 @@ export const authSignInHandler = async (c: Context<{ Bindings: Env; Variables: {
 	return c.json({ message: "Login successful" })
 }
 
+/**
+ * GET /api/auth/me — the signed-in user behind the session cookie.
+ * Registered behind `authMiddleware`, so a missing/expired session has
+ * already been turned into a 401 by the time this runs.
+ */
+export const authMeHandler = async (c: Context<{ Bindings: Env; Variables: { DB: AppDb, userId: number } }>) => {
+	const user = await c.var.DB.query.users.findFirst({
+		where: { id: c.var.userId },
+		columns: { id: true, name: true, email: true, isSuper: true }
+	})
+	if (!user) {
+		throw new HTTPException(401, { message: "Invalid or expired session" })
+	}
+	return c.json({ message: "session resource fetched successfully", data: user })
+}
+
 const derive = (password: string, salt: Buffer) =>
 	new Promise<Buffer>((resolve, reject) =>
 		scrypt(password, salt, 64, { N: 16384, r: 8, p: 5 }, (err, key) =>

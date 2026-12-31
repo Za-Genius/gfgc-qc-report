@@ -4,15 +4,21 @@ import { PageContainer } from '../components/layout/PageContainer'
 import { ReportCard } from '../components/dashboard/ReportCard'
 import { StatCard } from '../components/dashboard/StatCard'
 import { WaitingOnCard } from '../components/dashboard/WaitingOnCard'
+import { Alert } from '../components/ui/Alert'
 import { Button } from '../components/ui/Button'
 import { Input } from '../components/ui/Input'
+import { errorMessage } from '../lib/api'
 import { SUB_UNITS, SUB_UNIT_LABELS } from '../lib/checklist'
-import { formatDayMonth, formatLongDate, weekRange } from '../lib/format'
-import { listReports } from '../lib/sample-data'
+import { formatLongDate, formatShortDate, formatTimeRange, weekRange } from '../lib/format'
+import { useReportRange } from '../lib/queries'
+import { reportResults } from '../lib/reports'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 
-/** "This week's reports" — date range lives in the URL search params. */
+/**
+ * "This week's reports" — reports grouped by the programme they belong
+ * to, filtered by the *programme's* date (the range lives in the URL).
+ */
 export function DashboardPage() {
   const navigate = useNavigate()
   const defaults = weekRange()
@@ -20,17 +26,25 @@ export function DashboardPage() {
   const from = search.from && ISO_DATE.test(search.from) ? search.from : defaults.from
   const to = search.to && ISO_DATE.test(search.to) ? search.to : defaults.to
 
-  const reports = listReports().filter(
-    (report) => report.programmeDate >= from && report.programmeDate <= to,
+  const groupsQuery = useReportRange(from, to)
+  const groups = groupsQuery.data ?? []
+  const cards = groups.flatMap((group) =>
+    group.reports.map((report) => ({ report, programme: group.programme })),
   )
-  const reportedUnits = new Set(reports.map((report) => report.subUnit))
+
+  const reportedUnits = new Set(cards.map(({ report }) => report.subUnit))
   const waiting = SUB_UNITS.filter((unit) => !reportedUnits.has(unit)).map(
     (unit) => SUB_UNIT_LABELS[unit],
   )
 
-  const [expandedKey, setExpandedKey] = useState<string | null>(
-    reports[0] ? cardKey(reports[0].subUnit, reports[0].programmeId) : null,
-  )
+  // undefined = follow the default (first report open), null = collapsed.
+  const [expandedKey, setExpandedKey] = useState<string | null | undefined>(undefined)
+  const firstKey = cards[0] ? String(cards[0].report.id) : null
+  const activeKey = expandedKey === undefined ? firstKey : expandedKey
+
+  function toggle(key: string) {
+    setExpandedKey(activeKey === key ? null : key)
+  }
 
   function updateRange(next: { from?: string; to?: string }) {
     void navigate({
@@ -40,13 +54,15 @@ export function DashboardPage() {
     })
   }
 
+  const visibleGroups = groups.filter((group) => group.reports.length > 0)
+
   return (
     <PageContainer size="wide">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1 className="text-4xl font-bold text-ink">This week’s reports</h1>
           <p className="mt-2 text-[17px] text-muted">
-            {formatLongDate(from)} to {formatLongDate(to)} · sample data
+            {formatLongDate(from)} to {formatLongDate(to)} · by programme date
           </p>
         </div>
 
@@ -96,7 +112,7 @@ export function DashboardPage() {
       </div>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        <StatCard label="Reports received" value={reports.length} />
+        <StatCard label="Reports received" value={cards.length} />
         <StatCard
           label="Sub-units reported"
           value={`${reportedUnits.size} of ${SUB_UNITS.length}`}
@@ -107,23 +123,57 @@ export function DashboardPage() {
         <WaitingOnCard units={waiting} />
       </div>
 
-      <div className="mt-6 space-y-4">
-        {reports.map((report) => {
-          const key = cardKey(report.subUnit, report.programmeId)
+      {groupsQuery.isError && (
+        <div className="mt-6 space-y-4">
+          <Alert>{errorMessage(groupsQuery.error)}</Alert>
+          <Button variant="outline" onClick={() => void groupsQuery.refetch()}>
+            Try again
+          </Button>
+        </div>
+      )}
+
+      {groupsQuery.isLoading && (
+        <p className="mt-6 rounded-xl border border-line bg-white p-6 text-muted">
+          Loading reports…
+        </p>
+      )}
+
+      <div className="mt-6 space-y-8">
+        {visibleGroups.map((group) => {
+          const timeRange = formatTimeRange(
+            group.programme.startTime,
+            group.programme.endTime,
+          )
           return (
-            <ReportCard
-              key={key}
-              subUnit={report.subUnit}
-              submittedBy={report.submittedBy}
-              programmeTitle={report.programmeTitle}
-              dateLabel={formatDayMonth(report.programmeDate)}
-              results={report.results}
-              expanded={expandedKey === key}
-              onToggle={() => setExpandedKey((current) => (current === key ? null : key))}
-            />
+            <section key={group.programme.id}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 className="text-xl font-bold text-ink">{group.programme.title}</h2>
+                <p className="text-[15px] text-muted">
+                  {formatShortDate(group.programme.date)}
+                  {timeRange ? ` · ${timeRange}` : ''}
+                </p>
+              </div>
+
+              <div className="mt-3 space-y-4">
+                {group.reports.map((report) => {
+                  const key = String(report.id)
+                  return (
+                    <ReportCard
+                      key={key}
+                      subUnit={report.subUnit}
+                      submittedBy={report.submittedBy}
+                      results={reportResults(report)}
+                      expanded={activeKey === key}
+                      onToggle={() => toggle(key)}
+                    />
+                  )
+                })}
+              </div>
+            </section>
           )
         })}
-        {reports.length === 0 && (
+
+        {cards.length === 0 && !groupsQuery.isLoading && !groupsQuery.isError && (
           <p className="rounded-xl border border-line bg-white p-6 text-muted">
             No reports fall inside this date range yet.
           </p>
@@ -131,8 +181,4 @@ export function DashboardPage() {
       </div>
     </PageContainer>
   )
-}
-
-function cardKey(subUnit: string, programmeId: number): string {
-  return `${subUnit}-${programmeId}`
 }

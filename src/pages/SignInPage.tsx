@@ -1,7 +1,11 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { useFormik } from 'formik'
+import { toFormikValidationSchema } from 'zod-formik-adapter'
 import { useRouter } from '@tanstack/react-router'
-import { signIn } from '../lib/auth'
+import { errorMessage } from '../lib/api'
+import { useSignIn } from '../lib/queries'
+import { signInSchema } from '../lib/schemas'
+import { fieldError } from '../lib/form'
+import { Alert } from '../components/ui/Alert'
 import { Field } from '../components/ui/Field'
 import { Input } from '../components/ui/Input'
 import { buttonClass } from '../components/ui/buttonStyles'
@@ -9,16 +13,25 @@ import { buttonClass } from '../components/ui/buttonStyles'
 /** Full-screen purple sign-in card (public route). */
 export function SignInPage() {
 	const router = useRouter()
-	const [email, setEmail] = useState('')
-	const [password, setPassword] = useState('')
+	const signIn = useSignIn()
 
-	function handleSubmit(event: FormEvent<HTMLFormElement>) {
-		event.preventDefault()
-		if (!email || !password) return
-		// TODO(api): POST credentials to the auth endpoint, then redirect.
-		signIn(email)
-		void router.navigate({ to: '/' })
-	}
+	const formik = useFormik({
+		initialValues: { email: '', password: '' },
+		validationSchema: toFormikValidationSchema(signInSchema),
+		onSubmit: async (values, helpers) => {
+			signIn.reset()
+			try {
+				await signIn.mutateAsync({ email: values.email, password: values.password })
+				void router.navigate({ to: '/' })
+			} catch {
+				// Rendered below from `signIn.error` (the worker's message).
+			} finally {
+				helpers.setSubmitting(false)
+			}
+		},
+	})
+	const errorFor = (name: 'email' | 'password') =>
+		fieldError(name, formik.touched, formik.errors)
 
 	return (
 		<div className="flex min-h-screen items-center justify-center bg-brand-900 px-4 py-12">
@@ -28,31 +41,35 @@ export function SignInPage() {
 					Sign in to submit and view department reports.
 				</p>
 
-				<form onSubmit={handleSubmit} className="mt-8 space-y-7">
-					<Field label="Email" htmlFor="signin-email">
+				<form onSubmit={formik.handleSubmit} noValidate className="mt-8 space-y-7">
+					<Field label="Email" htmlFor="signin-email" error={errorFor('email')}>
 						<Input
 							id="signin-email"
 							type="email"
 							autoComplete="email"
-							value={email}
-							onChange={(e) => setEmail(e.target.value)}
 							required
+							{...formik.getFieldProps('email')}
 						/>
 					</Field>
 
-					<Field label="Password" htmlFor="signin-password">
+					<Field label="Password" htmlFor="signin-password" error={errorFor('password')}>
 						<Input
 							id="signin-password"
 							type="password"
 							autoComplete="current-password"
-							value={password}
-							onChange={(e) => setPassword(e.target.value)}
 							required
+							{...formik.getFieldProps('password')}
 						/>
 					</Field>
 
-					<button type="submit" className={buttonClass('primary', 'h-14 w-full')}>
-						Sign in
+					{signIn.isError && <Alert>{errorMessage(signIn.error)}</Alert>}
+
+					<button
+						type="submit"
+						disabled={formik.isSubmitting}
+						className={buttonClass('primary', 'h-14 w-full')}
+					>
+						{formik.isSubmitting ? 'Signing in…' : 'Sign in'}
 					</button>
 				</form>
 			</div>

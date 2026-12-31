@@ -1,55 +1,61 @@
 import { redirect } from '@tanstack/react-router'
-import type { Session } from './types'
-
-const STORAGE_KEY = 'gfgc-qc-session'
+import { ApiError, apiFetch } from './api'
+import type { ApiEnvelope, ApiUser } from './apiTypes'
+import { queryClient, sessionKey } from './queryClient'
 
 /**
- * Mock session store.
- *
- * TODO(api): replace with real auth — POST /api/auth/login returning a
- * session cookie, then read the session from a router context loader.
- * Until then any email/password signs the user in as an admin so the
- * full set of screens is walkable.
+ * Reads the session from GET /api/auth/me (the worker's session cookie).
+ * "Not signed in" is a normal answer, not a failure — everything else
+ * (API down, 500, ...) still throws so the UI can show it.
  */
-export function getSession(): Session | null {
+async function fetchSession(): Promise<ApiUser | null> {
 	try {
-		const raw = localStorage.getItem(STORAGE_KEY)
-		if (!raw) return null
-		return JSON.parse(raw) as Session
-	} catch {
-		return null
+		const { data } = await apiFetch<ApiEnvelope<ApiUser>>('/auth/me')
+		return data ?? null
+	} catch (error) {
+		if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
+			return null
+		}
+		throw error
 	}
 }
 
-export function signIn(email: string): Session {
-	const handle = email.split('@')[0] ?? 'member'
-	const session: Session = {
-		email,
-		name: handle.charAt(0).toUpperCase() + handle.slice(1),
-		isAdmin: true,
-	}
-	localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
-	return session
+export const sessionQueryOptions = {
+	queryKey: sessionKey,
+	queryFn: fetchSession,
+	// Long enough that navigating doesn't hammer the API, short enough
+	// that an expired session is noticed quickly.
+	staleTime: 60_000,
 }
 
-export function signOut(): void {
-	localStorage.removeItem(STORAGE_KEY)
-}
-
-/** beforeLoad guard: send anonymous visitors to the sign-in screen. */
-export function requireSession(): void {
-	if (!getSession()) {
-		throw redirect({ to: '/signin' })
-	}
+/** beforeLoad guard: anonymous visitors go to the sign-in screen. */
+export async function requireSession(): Promise<void> {
+	const user = await queryClient.ensureQueryData(sessionQueryOptions)
+	if (!user) throw redirect({ to: '/signin' })
 }
 
 /** beforeLoad guard: admins only (programme management screens). */
-export function requireAdmin(): void {
-	const session = getSession()
-	if (!session) {
-		throw redirect({ to: '/signin' })
+export async function requireAdmin(): Promise<void> {
+	await requireSession()
+	const user = queryClient.getQueryData<ApiUser | null>(sessionKey)
+	if (!user?.isSuper) throw redirect({ to: '/' })
+}
+
+/**
+ * POST /api/auth, then prime the session cache with the fresh user.
+ * @throws {ApiError} with the worker's own sign-in message.
+ */
+export async function signIn(email: string, password: string): Promise<ApiUser> {
+	await apiFetch('/auth', {
+		method: 'POST',
+		body: JSON.stringify({ email, password }),
+	})
+
+	// Drop whatever we had, then read the session the cookie now holds.
+	queryClient.removeQueries({ queryKey: sessionKey })
+	const user = await queryClient.fetchQuery({ ...sessionQueryOptions, staleTime: 0 })
+	if (!user) {
+		throw new ApiError('Your sign-in did not start a session. Please try again.', 500)
 	}
-	if (!session.isAdmin) {
-		throw redirect({ to: '/' })
-	}
+	return user
 }

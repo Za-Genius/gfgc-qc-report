@@ -1,11 +1,13 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { getSession } from '../lib/auth'
+import { sessionQueryOptions } from '../lib/auth'
+import { queryClient } from '../lib/queryClient'
 import { SignInPage } from '../pages/SignInPage'
 
 export const Route = createFileRoute('/signin')({
-  beforeLoad: () => {
+  beforeLoad: async () => {
     // Already signed in? Skip straight to the dashboard.
-    if (getSession()) {
+    const user = await queryClient.ensureQueryData(sessionQueryOptions)
+    if (user) {
       throw redirect({ to: '/' })
     }
   },

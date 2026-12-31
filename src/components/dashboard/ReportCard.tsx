@@ -4,9 +4,10 @@ import type { SubUnit } from '../../../shared/types'
 interface ReportCardProps {
   subUnit: SubUnit
   submittedBy: string
-  programmeTitle: string
-  /** "27 Dec" */
-  dateLabel: string
+  /** Programme title — only needed when the card isn't already inside a programme group. */
+  programmeTitle?: string
+  /** "27 Dec" — same rule as `programmeTitle`. */
+  dateLabel?: string
   /** itemKey → met? Only answered items are shown. */
   results: Record<string, boolean>
   expanded: boolean
@@ -31,14 +32,19 @@ export function ReportCard({
   )
   const notMet = answered.filter((item) => results[itemKey(item)] === false).length
 
+  const meta = [
+    submittedBy,
+    programmeTitle && dateLabel ? `${programmeTitle}, ${dateLabel}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
   return (
     <article className="overflow-hidden rounded-xl border border-line bg-white">
       <div className="flex flex-wrap items-start justify-between gap-4 p-6">
         <div>
           <h3 className="text-lg font-bold text-ink">{SUB_UNIT_LABELS[subUnit]}</h3>
-          <p className="mt-1 text-[15px] text-muted">
-            {submittedBy} · {programmeTitle}, {dateLabel}
-          </p>
+          <p className="mt-1 text-[15px] text-muted">{meta}</p>
         </div>
 
         <div className="flex shrink-0 items-center gap-5">

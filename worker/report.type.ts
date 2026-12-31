@@ -10,7 +10,8 @@ const checkboxItem = baseItem.extend({
 	input_type: z.literal("checkbox"),
 	standard: z.string(),
 	value: z.object({
-		checked: z.boolean(),
+		// null = the standard was left unanswered on the checklist
+		checked: z.boolean().nullable(),
 		grade: z.literal(["", "excellent", "good", "bad"]),
 		remarks: z.string(),
 		recommendations: z.string(),
@@ -20,7 +21,7 @@ const checkboxItem = baseItem.extend({
 	})
 })
 const fieldItem = baseItem.extend({
-	input_type: z.literal(["input", "textarea", "dropdown"]),
+	input_type: z.literal(["input", "textarea", "dropdown", "date", "time"]),
 	value: z.string()
 })
 
