@@ -26,6 +26,7 @@ dist-ssr
 # user seed (real credentials + password hashes)
 scripts/users.local.json
 seed-users.sql
+seed-users-run.sql
 
 # wrangler files
 .wrangler

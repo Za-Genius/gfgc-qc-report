@@ -119,6 +119,7 @@ export const DATE_SUBMITTED_KEY = fieldKey('general', 'sign_off', 'date submitte
 export const SCHEDULED_CLOSING_KEY = fieldKey('time_compliance', 'closing', 'scheduled closing time')
 export const ACTUAL_CLOSING_KEY = fieldKey('time_compliance', 'closing', 'actual closing time')
 export const TOTAL_OVERRUN_KEY = fieldKey('time_compliance', 'closing', 'total time overrun')
+export const OTHERS_KEY = fieldKey('time_compliance', 'closing', 'others')
 
 export const PRE_FILLED_KEYS = new Set(
   [

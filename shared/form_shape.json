@@ -103,7 +103,7 @@
         "checked": null,
         "grade": "",
         "remarks": "",
-        "recommendations": "",
+        "w:q:recommendations": "",
         "commendations": "",
         "strength": "",
         "A_O_I": ""
@@ -1562,6 +1562,13 @@
     }
   ],
   "time_compliance": [
+    {
+      "sub_unit": "time_compliance",
+      "section": "closing",
+      "name": "others",
+      "input_type": "textarea",
+      "value": ""
+    },
     {
       "sub_unit": "time_compliance",
       "section": "closing",
